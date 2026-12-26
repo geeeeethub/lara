@@ -132,6 +132,10 @@ final class laramgr: ObservableObject {
         
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             let result = ds_run()
+            var terminusOffsets = false
+            if result == 0 && terminus_is_active() {
+                terminusOffsets = terminus_prepare_lara_offsets()
+            }
             
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -140,6 +144,9 @@ final class laramgr: ObservableObject {
                 if success {
                     self.dsready = true
                     self.dsfailed = false
+                    if terminus_is_active() {
+                        self.hasOffsets = terminusOffsets
+                    }
                     self.kernbase = ds_get_kernel_base()
                     self.kernslide = ds_get_kernel_slide()
                     self.logmsg("\n(ds) exploit success!")

@@ -44,6 +44,12 @@ struct CreditsView: View {
                 LinkCreditCell(name: "leminlimez", description: "Various Cowabunga Tweaks", url: "https://github.com/leminlimez") {
                     LinkCreditIcon(url: "https://github.com/leminlimez.png")
                 }
+                LinkCreditCell(name: "The Revealer Project", description: "Terminus ANE kernel read/write exploit", url: "https://github.com/Revealer-team/Terminus") {
+                    LinkCreditIcon(url: "https://github.com/Revealer-team.png")
+                }
+                LinkCreditCell(name: "c22dev", description: "OffsetFinder2 and iPad 9 iPadOS 27.0.1 profile derivation", url: "https://github.com/c22dev") {
+                    LinkCreditIcon(url: "https://github.com/c22dev.png")
+                }
             }
             .navigationTitle("Credits")
         }

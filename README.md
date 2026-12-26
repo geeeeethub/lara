@@ -5,6 +5,7 @@
   <h1>LARA</h1>
 
   <p>A customization toolbox that utilizes DarkSword. iOS 17.0 - iOS 18.7.1 & iOS 26.0.x, excluding M5 and A19.</p>
+  <p>iPadOS 27.0.1 is supported on iPad 9 (iPad12,1 / iPad12,2) through Terminus, also excluding M5 and A19.</p>
   <p>iOS 16.7.2 has been tested on A12 (iPhone XS Max). Other iOS 16.x versions may also work, but have not been tested yet.</p>
   <p>star this repo please :P</p>
 </div>
@@ -44,10 +45,13 @@
 | iOS 18.7.2+ | Not Supported |
 | iOS 26.0 - iOS 26.0.1 | Supported |
 | iOS 26.1+ | Not Supported |
+| iPadOS 27.0.1 (iPad 9) | Supported via Terminus |
+| iOS / iPadOS 27.x (other devices or builds) | Not Supported |
 
 ¹ While *technically* affected by the exploit lara abuses, offsets havent been found for these versions and lara therefore doesnt support them.
 
 Important Notes:
+- iPad 9 (Wi-Fi `iPad12,1` and Cellular `iPad12,2`) on iPadOS 27.0.1 (build `24A446`) uses the Terminus ANE kernel read/write exploit instead of DarkSword. Other iPadOS 27.x devices and builds are not supported.
 - This tool does **not** work on M5 or A19 (Pro) devices regardless of iOS version because of MIE.
 - YMMV on M-series CPUs. If you are on an M-series device, try going to lara settings, selecting `Modify Offsets`, and setting `t1sz_boot` to `0x11`.
 - Issues involving lara not working on either unsupported or *technically* supported versions will be closed immediately.
@@ -130,6 +134,8 @@ Important Notes:
 - respringing is needed to apply springboard changes such as font changes.
 
 ## Credits
+- The Revealer Project (0xjohnny, forcequitOS, htrowii, weezerOSINT) for Terminus
+- c22dev for OffsetFinder2 and the iPad 12,1 / 24A446 profile derivation
 - opa334 for the kernel exploit poc, ChOma and XPF
 - AppInstaller iOS for help with offsets
 - AlfieCG for libgrabkernel2
