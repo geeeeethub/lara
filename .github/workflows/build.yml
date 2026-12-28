@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: avrea-macos-26-8-vcpu
 
     steps:
       - name: checkout
